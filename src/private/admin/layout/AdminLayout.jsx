@@ -7,7 +7,6 @@ export const AdminLayout = () => {
      <>
     <header>
         <h1>Esto es PRIVATE layout</h1>
-        <NavBar/>
     </header>
     <main>
     <Outlet/>
