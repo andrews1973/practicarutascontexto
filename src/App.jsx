@@ -9,35 +9,39 @@ import { DashboardPage } from "./private/admin/pages/DashboardPage";
 import { ProfilePage } from "./private/admin/pages/ProfilePage";
 import { PublicLayout } from "./public/layouts/PublicLayout";
 import { AdminLayout } from "./private/admin/layout/AdminLayout";
+import { PrivateRoutes } from "./routes/PrivateRoutes";
+import { PublicRoutes } from "./routes/PublicRoutes";
 
 function App() {
     return (
         <>
             <Routes>
-                {/* no tiene path, Esto significa que actúa como un layout contenedor de las rutas hijas
-                el componente PublicLayout debe tener también un <Outlet /> */}
                 <Route element={<PublicLayout />}>
+                    {/* --- RUTAS ABIERTAS (accesibles para todo el mundo) --- */}
+                    {/* routas no anidadas  */}
                     <Route path="/" element={<HomePage />}></Route>
-                    <Route path="/login" element={<LoginPage />}></Route>
-
-                    {/* Rutas Anidadas bajo /productos, las rutas hijas se muestran dentro del componente padre */}
-                    {/* Por eso, ProductsPages.jsx necesita utilizar <Outlet />*/}
+                    {/* Rutas Anidadas bajo /productos */}
                     <Route path="productos" element={<ProductsPages />}>
-                        {/*página predeterminada de esa sección */}
-                        <Route index element={<FeaturePage />} />{" "}
+                        <Route index element={<FeaturePage />} />
                         <Route path="destacados" element={<FeaturePage />} />
                         <Route path="ofertas" element={<OffersPage />} />
                     </Route>
+
+                    <Route element={<PublicRoutes />}>
+                        <Route path="/login" element={<LoginPage />}></Route>
+                    </Route>
                 </Route>
 
-                <Route element={<AdminLayout />}>
-                    {/* === ZONA PRIVADA (Preparada para proteger en el siguiente tema) === */}
-                    <Route path="dashboard" element={<DashboardPage />} />
-                    <Route path="perfil" element={<ProfilePage />} />
-                </Route>
+                {/* --- RUTAS PRIVADAS (requieren sesión activa y rol 'admin') --- */}
+                <Route element={<PrivateRoutes requiredRole={"admin"} />}>
+                    <Route element={<AdminLayout />}>
+                        <Route path="dashboard" element={<DashboardPage />} />
+                        <Route path="perfil" element={<ProfilePage />} />
 
-                {/* Ruta comodín: redirige a Home si la URL no existe */}
-                <Route path="/*" element={<Navigate to="/" />} />
+                        {/* Ruta comodín: redirige a Home si la URL no existe opcional tiene replace = true para que no pueda volver atras */}
+                        <Route path="/*" element={<Navigate to="/" />} />
+                    </Route>
+                </Route>
             </Routes>
         </>
     );

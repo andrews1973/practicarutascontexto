@@ -1,7 +1,5 @@
-import React from 'react'
+import React from "react";
 
 export const HomePage = () => {
-  return (
-    <div>Esta en la HomePage</div>
-  )
-}
+    return <h2>Esta en la HomePage</h2>;
+};
