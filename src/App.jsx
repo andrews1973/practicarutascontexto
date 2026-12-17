@@ -28,6 +28,7 @@ function App() {
                     </Route>
 
                     <Route element={<PublicRoutes />}>
+                        {/* tambien resgistro aqui si estas logeado no las ves solo si estas desloageado  */}
                         <Route path="/login" element={<LoginPage />}></Route>
                     </Route>
                 </Route>

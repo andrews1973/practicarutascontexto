@@ -4,6 +4,7 @@ import { AuthContext } from "../auth/context/AuthContext";
 
 // Componente que protege las rutas privadas de la aplicación.
 // requiredRole indica el rol que debe tener el usuario para acceder.
+// solo las ves si estas logueado y eres admin
 export const PrivateRoutes = ({ requiredRole }) => {
     // Recuperamos del contexto de autenticación:
     // user: información del usuario que ha iniciado sesión.
@@ -20,6 +21,7 @@ export const PrivateRoutes = ({ requiredRole }) => {
     // Si alguna condición falla:
     // <Navigate /> redirige al usuario al login.
     // replace evita guardar la ruta actual en el historial de navegación.
+    // si estas logueado y cumples el rol ves las paginas si no te manda al login
     return isLoged && user?.role === requiredRole ? (
         <Outlet />
     ) : (
