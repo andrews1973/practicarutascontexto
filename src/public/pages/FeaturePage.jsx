@@ -1,7 +1,5 @@
-import React from 'react'
+import React from "react";
 
 export const FeaturePage = () => {
-  return (
-    <div>Esta en la FeaturePage</div>
-  )
-}
+    return <h3>Esta en la FeaturePage</h3>;
+};

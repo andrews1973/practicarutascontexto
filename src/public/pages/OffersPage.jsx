@@ -1,7 +1,5 @@
-import React from 'react'
+import React from "react";
 
 export const OffersPage = () => {
-  return (
-    <div>Esta en la OffersPage</div>
-  )
-}
+    return <h3>Esta en la OffersPage</h3>;
+};
