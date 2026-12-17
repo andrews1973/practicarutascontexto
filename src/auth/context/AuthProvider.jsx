@@ -10,8 +10,8 @@ export const AuthProvider = ({ children }) => {
     // Creamos un Estado useState que almacena el usuario autenticado
     // Inicialmente user vale null, porque todavía no hay ningún usuario autenticado
     // user un objeto con id, name, email, role y su funcion que cambia el estado setUser
-    const [user, setUser] = useState(null);
-    const [isLoged, setIsLoged] = useState(false)
+    const [user, setUser] = useState(null); // aqui podemos llamar al localstoraje y como valor inicial porener ese user o {}
+    const [isLoged, setIsLoged] = useState(false) // Boolean (user)
     const navigate = useNavigate();  // Hook para realizar navegaciones
 
     // creamos una Función para iniciar sesión
