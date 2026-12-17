@@ -2,6 +2,8 @@ import React from 'react'
 
 export const Footer = () => {
   return (
-    <div>Footer</div>
+    <>
+    <footer className="text-center mt-5">2026</footer>
+    </>
   )
 }
