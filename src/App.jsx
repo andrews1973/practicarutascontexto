@@ -11,6 +11,7 @@ import { PublicLayout } from "./public/layouts/PublicLayout";
 import { AdminLayout } from "./private/admin/layout/AdminLayout";
 import { PrivateRoutes } from "./routes/PrivateRoutes";
 import { PublicRoutes } from "./routes/PublicRoutes";
+import { AllProductsPage } from "./public/pages/AllProductsPage";
 
 function App() {
     return (
@@ -23,6 +24,7 @@ function App() {
                     {/* Rutas Anidadas bajo /productos */}
                     <Route path="productos" element={<ProductsPages />}>
                         <Route index element={<FeaturePage />} />
+                        <Route path="todoslosproductos" element={<AllProductsPage />} />
                         <Route path="destacados" element={<FeaturePage />} />
                         <Route path="ofertas" element={<OffersPage />} />
                     </Route>

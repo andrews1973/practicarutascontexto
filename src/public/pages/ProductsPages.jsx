@@ -9,6 +9,9 @@ export const ProductsPages = () => {
 
             {/* Submenú de navegación interna */}
             <div className="mb-3">
+                <Link to="todoslosproductos" className="btn btn-outline-primary me-2">
+                    Todos los producción
+                </Link>
                 <Link to="destacados" className="btn btn-outline-primary me-2">
                     Destacados
                 </Link>
